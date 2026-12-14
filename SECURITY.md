@@ -42,6 +42,9 @@ Helpful reports include:
 - Hosted verification uses immutable Yarn 4 installs with lifecycle scripts disabled, read-only repository permissions, disabled checkout credential persistence, pinned actions, a recursive dependency audit, and generated-package drift rejection.
 - The dependency graph pins `js-yaml 4.2.0` across legacy coverage tooling so
   GHSA-h67p-54hq-rp68 cannot remain hidden behind a transitive 3.x range.
+- Native build tooling uses `node-gyp` 13.2 with `tar` 8 to address
+  GHSA-343g-5v7x-x325. If a dependency needs a native source build, use a Node
+  version supported by `node-gyp` (22.22.2+, 24.15.0+, or 26+).
 - The advertised Node 16 runtime floor separately loads both package entry modes
   from a tarball built on Node 20 in a digest-pinned, network-disabled container
   without invoking Yarn 4 or package lifecycle scripts there.
